@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NOVA — Compare Smarter, Learn Faster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:           #05050f;
+  --bg2:          #0a0a1a;
+  --bg3:          #0f0f22;
+  --surface:      #12122a;
+  --surface2:     #191932;
+  --surface3:     #1f1f3a;
+  --border:       rgba(80, 120, 255, 0.15);
+  --border2:      rgba(80, 120, 255, 0.35);
+  --text:         #dde4ff;
+  --text-sub:     #7a85b8;
+  --text-dim:     #3d4470;
+  --accent:       #4f6fff;
+  --accent-glow:  rgba(79, 111, 255, 0.4);
+  --cyan:         #00e5ff;
+  --cyan-glow:    rgba(0, 229, 255, 0.3);
+  --purple:       #9b59ff;
+  --purple-glow:  rgba(155, 89, 255, 0.3);
+  --green:        #00ffb3;
+  --green-bg:     rgba(0, 255, 179, 0.07);
+  --green-border: rgba(0, 255, 179, 0.3);
+  --red:          #ff4466;
+  --red-bg:       rgba(255, 68, 102, 0.07);
+  --red-border:   rgba(255, 68, 102, 0.3);
+  --yellow:       #ffd740;
+  --yellow-bg:    rgba(255, 215, 64, 0.07);
+  --yellow-border:rgba(255, 215, 64, 0.3);
+  --nav-h:        68px;
+  --r:            14px;
+  --r-lg:         22px;
+  --mono:         'JetBrains Mono', monospace;
+  --display:      'Exo 2', sans-serif;
+  --body:         'Exo 2', sans-serif;
+}
+
+[data-theme="light"] {
+  --bg:           #eef0fa;
+  --bg2:          #e4e7f8;
+  --bg3:          #ffffff;
+  --surface:      #ffffff;
+  --surface2:     #f0f2ff;
+  --surface3:     #e8ebff;
+  --border:       rgba(79, 111, 255, 0.18);
+  --border2:      rgba(79, 111, 255, 0.4);
+  --text:         #0d1040;
+  --text-sub:     #4a54a0;
+  --text-dim:     #9099cc;
+  --accent:       #3355ee;
+  --accent-glow:  rgba(51, 85, 238, 0.25);
+  --cyan:         #0088bb;
+  --cyan-glow:    rgba(0, 136, 187, 0.2);
+  --purple:       #7733cc;
+  --purple-glow:  rgba(119, 51, 204, 0.2);
+  --green:        #009966;
+  --green-bg:     rgba(0, 153, 102, 0.08);
+  --green-border: rgba(0, 153, 102, 0.35);
+  --red:          #cc2244;
+  --red-bg:       rgba(204, 34, 68, 0.08);
+  --red-border:   rgba(204, 34, 68, 0.35);
+  --yellow:       #996600;
+  --yellow-bg:    rgba(153, 102, 0, 0.08);
+  --yellow-border:rgba(153, 102, 0, 0.35);
+}
+
+,::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:background .3s,color .3s;
+}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* NAV */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;
+  background:rgba(5,5,15,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:background .3s;
+}
+[data-theme="light"] .nav{background:rgba(238,240,250,0.9)}
+.nav-logo{
+  font-family:var(--display);font-weight:900;font-size:1.7rem;
+  letter-spacing:.12em;display:flex;align-items:center;gap:.1em;cursor:pointer;
+}
+.logo-n{color:var(--cyan);text-shadow:0 0 20px var(--cyan-glow)}
+.logo-rest{color:var(--text)}
+.nav-links{display:flex;gap:.3rem}
+.nav-btn{
+  padding:.45rem 1.1rem;border-radius:8px;
+  font-size:.875rem;font-weight:600;color:var(--text-sub);letter-spacing:.03em;
+  transition:color .2s,background .2s;
+}
+.nav-btn:hover,.nav-btn.active{color:var(--text);background:var(--surface2)}
+.theme-btn{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface);border:1px solid var(--border);font-size:1.1rem;
+  transition:transform .3s,border-color .2s;
+}
+.theme-btn:hover{transform:rotate(30deg);border-color:var(--accent)}
+.hamburger{display:none;font-size:1.5rem;color:var(--text);padding:.2rem}
+.mob-menu{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;z-index:199;
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:1rem 1.5rem;flex-direction:column;gap:.4rem;
+}
+.mob-menu.open{display:flex}
+.mob-menu .nav-btn{display:block;padding:.8rem 1rem;font-size:.95rem}
+
+/* PAGES */
+.page{display:none;padding-top:var(--nav-h);min-height:100vh}
+.page.active{display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.75rem 1.8rem;border-radius:10px;
+  font-size:.95rem;font-weight:700;letter-spacing:.04em;
+  transition:all .2s;position:relative;overflow:hidden;
+}
+.btn::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.08),transparent);
+  opacity:0;transition:opacity .2s;
+}
+.btn:hover::after{opacity:1}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--purple));
+  color:#fff;box-shadow:0 4px 24px var(--accent-glow);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--accent-glow)}
+.btn-cyan{
+  background:linear-gradient(135deg,var(--cyan),var(--accent));
+  color:#000;box-shadow:0 4px 24px var(--cyan-glow);
+}
+.btn-cyan:hover{transform:translateY(-2px);box-shadow:0 8px 32px var(--cyan-glow)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border2)}
+.btn-outline:hover{background:var(--surface2);border-color:var(--accent)}
+.btn-ghost{
+  background:var(--surface);color:var(--text-sub);
+  border:1px solid var(--border);padding:.5rem 1.1rem;font-size:.85rem;
+}
+.btn-ghost:hover{color:var(--text);border-color:var(--border2)}
+.btn-lg{padding:1rem 2.5rem;font-size:1.05rem}
+.btn-sm{padding:.4rem .9rem;font-size:.8rem;border-radius:7px}
+
+/* HERO */
+.hero{
+  position:relative;min-height:calc(100vh - var(--nav-h));
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;padding:5rem 1.5rem;
+}
+.hero-bg{position:absolute;inset:0;pointer-events:none}
+.grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(79,111,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(79,111,255,.05) 1px,transparent 1px);
+  background-size:50px 50px;animation:gridScroll 20s linear infinite;
+}
+@keyframes gridScroll{from{background-position:0 0}to{background-position:50px 50px}}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);animation:pulse 8s ease-in-out infinite}
+.orb1{width:600px;height:600px;background:radial-gradient(var(--accent),transparent 70%);top:-200px;left:-150px;opacity:.2;animation-delay:0s}
+.orb2{width:400px;height:400px;background:radial-gradient(var(--cyan),transparent 70%);bottom:-100px;right:0;opacity:.2;animation-delay:-3s}
+.orb3{width:300px;height:300px;background:radial-gradient(var(--purple),transparent 70%);top:40%;left:55%;opacity:.15;animation-delay:-6s}
+@keyframes pulse{
+  0%,100%{transform:scale(1) translate(0,0)}
+  50%{transform:scale(1.1) translate(15px,-15px)}
+}
+.hero-content{position:relative;z-index:1;text-align:center;max-width:820px}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.4rem 1.2rem;background:rgba(0,229,255,.08);
+  border:1px solid rgba(0,229,255,.25);border-radius:100px;
+  font-size:.8rem;font-weight:600;letter-spacing:.06em;color:var(--cyan);
+  margin-bottom:2rem;animation:fadeUp .7s ease both;
+}
+.pill-dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.hero-title{
+  font-family:var(--display);font-size:clamp(2.8rem,7vw,5.5rem);
+  font-weight:900;line-height:1.05;margin-bottom:1.5rem;
+  animation:fadeUp .7s ease .1s both;
+}
+.gradient-text{
+  background:linear-gradient(135deg,var(--cyan) 0%,var(--accent) 50%,var(--purple) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:clamp(1rem,2vw,1.2rem);color:var(--text-sub);line-height:1.75;
+  max-width:600px;margin:0 auto 2.5rem;animation:fadeUp .7s ease .2s both;
+}
+.hero-cta{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  margin-bottom:4rem;animation:fadeUp .7s ease .3s both;
+}
+.hero-cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:1rem;animation:fadeUp .7s ease .4s both;
+}
+.hero-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:1.5rem;text-align:left;transition:transform .3s,border-color .3s,box-shadow .3s;
+  position:relative;overflow:hidden;
+}
+.hero-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(79,111,255,.05),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.hero-card:hover{transform:translateY(-4px);border-color:var(--border2);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.hero-card:hover::before{opacity:1}
+.card-icon{font-size:1.8rem;margin-bottom:.75rem}
+.card-title{font-weight:700;font-size:.9rem;margin-bottom:.4rem;letter-spacing:.03em}
+.card-desc{font-size:.8rem;color:var(--text-sub);line-height:1.6}
+
+/* PAGE HEADER */
+.page-hdr{padding:3rem 0 2rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+.page-hdr h1{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.5rem);font-weight:900;margin-bottom:.5rem}
+.page-hdr p{color:var(--text-sub);font-size:1rem}
+
+/* UPLOAD ZONES */
+.upload-row{
+  display:grid;grid-template-columns:1fr auto 1fr;
+  gap:1.5rem;align-items:center;margin-bottom:2rem;
+}
+.drop-zone{
+  border:2px dashed var(--border2);border-radius:var(--r-lg);
+  background:var(--surface);min-height:180px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2rem;text-align:center;
+  transition:border-color .2s,background .2s,transform .2s;
+  cursor:pointer;position:relative;overflow:hidden;
+}
+.drop-zone::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(79,111,255,.04),transparent);
+  opacity:0;transition:opacity .2s;
+}
+.drop-zone:hover,.drop-zone.dragover{
+  border-color:var(--accent);background:var(--surface2);transform:scale(1.01);
+}
+.drop-zone.dragover{border-style:solid;box-shadow:0 0 30px var(--accent-glow)}
+.drop-zone:hover::before,.drop-zone.dragover::before{opacity:1}
+.drop-zone.has-file{border-color:var(--green);border-style:solid;background:rgba(0,255,179,.04)}
+.drop-icon{font-size:2.5rem;margin-bottom:.75rem}
+.drop-title{font-weight:700;font-size:1rem;margin-bottom:.4rem;letter-spacing:.03em}
+.drop-hint{font-size:.82rem;color:var(--text-sub);margin-bottom:.4rem}
+.drop-link{color:var(--accent);text-decoration:underline;cursor:pointer}
+.drop-types{font-size:.72rem;color:var(--text-dim);font-family:var(--mono)}
+.drop-file-name{
+  margin-top:.75rem;font-size:.8rem;font-family:var(--mono);color:var(--green);
+  background:rgba(0,255,179,.08);border:1px solid var(--green-border);
+  border-radius:6px;padding:.3rem .7rem;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.vs-sep{
+  font-family:var(--display);font-size:1.5rem;font-weight:900;color:var(--text-dim);
+  text-align:center;background:var(--surface);border:1px solid var(--border);
+  border-radius:50%;width:52px;height:52px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.action-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:2rem}
+
+/* LOADING */
+.spinner{
+  width:18px;height:18px;border:2px solid rgba(255,255,255,.2);
+  border-top-color:#fff;border-radius:50%;
+  animation:spin .6s linear infinite;display:inline-block;vertical-align:middle;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-bar{
+  height:3px;border-radius:2px;
+  background:linear-gradient(90deg,var(--accent),var(--cyan),var(--purple),var(--accent));
+  background-size:200% 100%;animation:shimmer 1.5s linear infinite;margin:1rem 0;
+}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-100% 0}}
+
+/* MESSAGES */
+.msg-box{
+  padding:1rem 1.25rem;border-radius:var(--r);font-size:.9rem;margin-bottom:1.5rem;display:none;
+}
+.msg-box.show{display:flex;align-items:flex-start;gap:.75rem}
+.msg-error{background:var(--red-bg);border:1px solid var(--red-border);color:var(--red)}
+.msg-success{background:var(--green-bg);border:1px solid var(--green-border);color:var(--green)}
+.msg-icon{font-size:1.1rem;flex-shrink:0;margin-top:.05rem}
+
+/* DIFF */
+.diff-wrap{display:none;animation:fadeUp .4s ease both}
+.diff-wrap.show{display:block}
+.diff-topbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem}
+.diff-stats{display:flex;gap:.75rem;flex-wrap:wrap}
+.stat-chip{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .8rem;
+  border-radius:100px;font-size:.8rem;font-weight:700;font-family:var(--mono);
+}
+.chip-added{background:var(--green-bg);border:1px solid var(--green-border);color:var(--green)}
+.chip-removed{background:var(--red-bg);border:1px solid var(--red-border);color:var(--red)}
+.chip-same{background:var(--surface2);border:1px solid var(--border);color:var(--text-sub)}
+.diff-labels{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:2px}
+.diff-label{
+  background:var(--surface2);padding:.5rem 1rem;font-size:.8rem;font-weight:700;
+  color:var(--text-sub);letter-spacing:.05em;
+  border-radius:var(--r) var(--r) 0 0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;
+}
+.diff-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-radius:0 0 var(--r) var(--r);overflow:hidden;
+  border:1px solid var(--border);max-height:600px;overflow-y:auto;
+}
+.diff-col{font-family:var(--mono);font-size:.8rem;line-height:1.7}
+.diff-col:first-child{border-right:1px solid var(--border)}
+.diff-line{
+  display:flex;min-height:28px;padding:0 .75rem;
+  align-items:baseline;word-break:break-all;white-space:pre-wrap;
+}
+.line-num{min-width:36px;color:var(--text-dim);user-select:none;flex-shrink:0;padding-right:.75rem;font-size:.72rem}
+.line-text{flex:1;padding:.15rem 0}
+.diff-line.added{background:var(--green-bg);border-left:3px solid var(--green)}
+.diff-line.removed{background:var(--red-bg);border-left:3px solid var(--red)}
+.diff-line.changed{background:var(--yellow-bg);border-left:3px solid var(--yellow)}
+.diff-line.empty{background:var(--surface2);opacity:.5;border-left:3px solid transparent}
+.diff-line.same{background:transparent;border-left:3px solid transparent}
+.diff-line.added .line-num{color:var(--green)}
+.diff-line.removed .line-num{color:var(--red)}
+.diff-line.changed .line-num{color:var(--yellow)}
+
+/* HISTORY */
+.history-section{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
+.history-title{font-weight:700;font-size:1rem;margin-bottom:1rem;color:var(--text-sub);letter-spacing:.05em}
+.history-list{display:flex;flex-direction:column;gap:.5rem}
+.history-item{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:.75rem 1rem;font-size:.82rem;cursor:pointer;
+  transition:border-color .2s,background .2s;
+}
+.history-item:hover{border-color:var(--border2);background:var(--surface2)}
+.history-meta{display:flex;flex-direction:column;gap:.2rem}
+.history-files{font-weight:700;color:var(--text)}
+.history-date{color:var(--text-dim);font-size:.75rem}
+.history-chips{display:flex;gap:.4rem}
+.history-del{
+  color:var(--text-dim);font-size:.85rem;padding:.25rem .5rem;border-radius:5px;
+  transition:color .2s,background .2s;
+}
+.history-del:hover{color:var(--red);background:var(--red-bg)}
+
+/* VIDEO */
+.video-section{display:none;animation:fadeUp .4s ease both}
+.video-section.show{display:block}
+.video-controls{
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
+  padding:1rem 1.5rem;margin-bottom:1.5rem;
+}
+.ctrl-btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.5rem 1.1rem;
+  border-radius:8px;font-size:.85rem;font-weight:700;
+  background:var(--surface2);color:var(--text);border:1px solid var(--border);
+  transition:all .2s;
+}
+.ctrl-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--surface3)}
+.sync-lbl{
+  display:flex;align-items:center;gap:.5rem;font-size:.82rem;
+  color:var(--text-sub);margin-left:auto;cursor:pointer;
+}
+.sync-lbl input{accent-color:var(--accent);width:14px;height:14px}
+.video-players{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.video-wrapper{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+.video-name{
+  padding:.75rem 1rem;font-size:.82rem;font-weight:700;color:var(--text-sub);
+  letter-spacing:.05em;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:.5rem;
+}
+.video-name-dot{width:8px;height:8px;border-radius:50%}
+.v1-dot{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.v2-dot{background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+video{width:100%;display:block;background:#000;max-height:340px;object-fit:contain}
+.video-meta{padding:.6rem 1rem;font-size:.75rem;color:var(--text-dim);font-family:var(--mono);border-top:1px solid var(--border)}
+
+/* FOOTER */
+footer{padding:2.5rem 0;border-top:1px solid var(--border);text-align:center}
+.footer-logo{font-family:var(--display);font-weight:900;font-size:1.4rem;letter-spacing:.12em;margin-bottom:.5rem}
+.footer-logo span{color:var(--cyan);text-shadow:0 0 16px var(--cyan-glow)}
+footer p{font-size:.82rem;color:var(--text-dim)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hidden{display:none!important}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:block}
+  .diff-grid{grid-template-columns:1fr}
+  .diff-col:first-child{border-right:none;border-bottom:1px solid var(--border)}
+  .diff-labels{grid-template-columns:1fr}
+  .upload-row{grid-template-columns:1fr;gap:1rem}
+  .vs-sep{display:none}
+  .video-players{grid-template-columns:1fr}
+  .action-row{flex-direction:column;align-items:stretch}
+  .action-row .btn{justify-content:center}
+}
+@media(max-width:480px){
+  .nav{padding:0 1rem}
+  .hero{padding:3rem 1rem}
+  .hero-cards{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo" onclick="showPage('home')">
+    <span class="logo-n">N</span><span class="logo-rest">OVA</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" data-page="home"   onclick="showPage('home')">Home</button>
+    <button class="nav-btn"        data-page="files"  onclick="showPage('files')">Compare Files</button>
+    <button class="nav-btn"        data-page="videos" onclick="showPage('videos')">Compare Videos</button>
+  </div>
+  <div style="display:flex;align-items:center;gap:.75rem">
+    <button class="theme-btn" onclick="toggleTheme()" id="themeBtn">☾</button>
+    <button class="hamburger" onclick="toggleMob()">☰</button>
+  </div>
+</nav>
+<div class="mob-menu" id="mobMenu">
+  <button class="nav-btn" onclick="showPage('home');closeMob()">Home</button>
+  <button class="nav-btn" onclick="showPage('files');closeMob()">Compare Files</button>
+  <button class="nav-btn" onclick="showPage('videos');closeMob()">Compare Videos</button>
+</div>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="grid"></div>
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-pill">
+        <span class="pill-dot"></span>
+        Student Comparison Tool · 100% Offline
+      </div>
+      <h1 class="hero-title">
+        Compare Smarter,<br>
+        <span class="gradient-text">Learn Faster.</span>
+      </h1>
+      <p class="hero-sub">
+        NOVA gives you surgical clarity on your notes, assignments, and study videos.
+        Upload two files or videos and instantly see every single difference — side by side.
+      </p>
+      <div class="hero-cta">
+        <button class="btn btn-primary btn-lg" onclick="showPage('files')">📄 Compare Files</button>
+        <button class="btn btn-outline btn-lg" onclick="showPage('videos')">🎬 Compare Videos</button>
+      </div>
+      <div class="hero-cards">
+        <div class="hero-card">
+          <div class="card-icon">🔍</div>
+          <div class="card-title">Line-by-Line Diff</div>
+          <div class="card-desc">Every added, removed, and changed line highlighted in real time.</div>
+        </div>
+        <div class="hero-card">
+          <div class="card-icon">🎬</div>
+          <div class="card-title">Synced Video</div>
+          <div class="card-desc">Two videos playing in perfect sync — seek one, both follow.</div>
+        </div>
+        <div class="hero-card">
+          <div class="card-icon">🖱️</div>
+          <div class="card-title">Drag & Drop</div>
+          <div class="card-desc">No clicking through dialogs. Just drag your files and go.</div>
+        </div>
+        <div class="hero-card">
+          <div class="card-icon">💾</div>
+          <div class="card-title">Saved History</div>
+          <div class="card-desc">Your comparison results stay in your browser, always accessible.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="container">
+      <div class="footer-logo"><span>N</span>OVA</div>
+      <p>Compare Smarter, Learn Faster · No server, no data sent, 100% private.</p>
+    </div>
+  </footer>
+</div>
+
+<!-- FILES PAGE -->
+<div id="page-files" class="page">
+  <div class="container">
+    <div class="page-hdr">
+      <h1>📄 File Comparison</h1>
+      <p>Upload two text files to see every difference highlighted side by side.</p>
+    </div>
+    <div class="upload-row">
+      <div class="drop-zone" id="dz1"
+        ondragover="dzOver(event,'dz1')" ondragleave="dzLeave('dz1')"
+        ondrop="dzDrop(event,'dz1')" onclick="document.getElementById('file1Input').click()">
+        <input type="file" id="file1Input"
+          accept=".txt,.md,.js,.ts,.py,.html,.css,.json,.xml,.csv,.log,.sh,.java,.c,.cpp,.cs"
+          hidden onchange="fileSelected(this,'dz1','f1name')"/>
+        <div class="drop-icon">📁</div>
+        <div class="drop-title">Original File</div>
+        <div class="drop-hint">Drag & drop or <span class="drop-link">browse</span></div>
+        <div class="drop-types">TXT · MD · JS · PY · HTML · JSON · CSV…</div>
+        <div class="drop-file-name hidden" id="f1name"></div>
+      </div>
+      <div class="vs-sep">VS</div>
+      <div class="drop-zone" id="dz2"
+        ondragover="dzOver(event,'dz2')" ondragleave="dzLeave('dz2')"
+        ondrop="dzDrop(event,'dz2')" onclick="document.getElementById('file2Input').click()">
+        <input type="file" id="file2Input"
+          accept=".txt,.md,.js,.ts,.py,.html,.css,.json,.xml,.csv,.log,.sh,.java,.c,.cpp,.cs"
+          hidden onchange="fileSelected(this,'dz2','f2name')"/>
+        <div class="drop-icon">📁</div>
+        <div class="drop-title">Modified File</div>
+        <div class="drop-hint">Drag & drop or <span class="drop-link">browse</span></div>
+        <div class="drop-types">TXT · MD · JS · PY · HTML · JSON · CSV…</div>
+        <div class="drop-file-name hidden" id="f2name"></div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-primary btn-lg" onclick="runCompare()" id="compareBtn">
+        <span id="compareIcon">⚡</span>
+        <span id="compareTxt">Compare Files</span>
+        <span id="compareSpinner" class="spinner hidden"></span>
+      </button>
+      <button class="btn btn-ghost" onclick="resetFiles()">↩ Reset</button>
+      <button class="btn btn-ghost" onclick="saveCurrent()" id="saveBtn" style="display:none">💾 Save</button>
+      <button class="btn btn-ghost" onclick="exportTxt()" id="exportBtn" style="display:none">⬇ Export</button>
+    </div>
+    <div id="fileLoadingBar" class="loading-bar hidden"></div>
+    <div id="fileError"   class="msg-box msg-error"><span class="msg-icon">⚠</span><span id="fileErrorMsg"></span></div>
+    <div id="fileSuccess" class="msg-box msg-success"><span class="msg-icon">✓</span><span id="fileSuccessMsg"></span></div>
+    <div class="diff-wrap" id="diffWrap">
+      <div class="diff-topbar">
+        <div class="diff-stats" id="diffStats"></div>
+      </div>
+      <div class="diff-labels">
+        <div class="diff-label" id="diffLbl1">Original</div>
+        <div class="diff-label" id="diffLbl2">Modified</div>
+      </div>
+      <div class="diff-grid" id="diffGrid">
+        <div class="diff-col" id="leftCol"></div>
+        <div class="diff-col" id="rightCol"></div>
+      </div>
+    </div>
+    <div class="history-section" id="histSection" style="display:none">
+      <div class="history-title">📂 Saved Comparisons</div>
+      <div id="histList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEOS PAGE -->
+<div id="page-videos" class="page">
+  <div class="container">
+    <div class="page-hdr">
+      <h1>🎬 Video Comparison</h1>
+      <p>Upload two videos and play them in perfect sync. Seek one — both follow.</p>
+    </div>
+    <div class="upload-row">
+      <div class="drop-zone" id="vdz1"
+        ondragover="dzOver(event,'vdz1')" ondragleave="dzLeave('vdz1')"
+        ondrop="vdzDrop(event,'vdz1')" onclick="document.getElementById('vid1Input').click()">
+        <input type="file" id="vid1Input" accept="video/*"
+          hidden onchange="videoSelected(this,'vdz1','v1name')"/>
+        <div class="drop-icon">🎥</div>
+        <div class="drop-title">Video 1</div>
+        <div class="drop-hint">Drag & drop or <span class="drop-link">browse</span></div>
+        <div class="drop-types">MP4 · WEBM · OGG · MOV</div>
+        <div class="drop-file-name hidden" id="v1name"></div>
+      </div>
+      <div class="vs-sep">VS</div>
+      <div class="drop-zone" id="vdz2"
+        ondragover="dzOver(event,'vdz2')" ondragleave="dzLeave('vdz2')"
+        ondrop="vdzDrop(event,'vdz2')" onclick="document.getElementById('vid2Input').click()">
+        <input type="file" id="vid2Input" accept="video/*"
+          hidden onchange="videoSelected(this,'vdz2','v2name')"/>
+        <div class="drop-icon">🎥</div>
+        <div class="drop-title">Video 2</div>
+        <div class="drop-hint">Drag & drop or <span class="drop-link">browse</span></div>
+        <div class="drop-types">MP4 · WEBM · OGG · MOV</div>
+        <div class="drop-file-name hidden" id="v2name"></div>
+      </div>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-cyan btn-lg" onclick="loadVideos()">▶ Load Videos</button>
+      <button class="btn btn-ghost" onclick="resetVideos()">↩ Reset</button>
+    </div>
+    <div id="videoError" class="msg-box msg-error"><span class="msg-icon">⚠</span><span id="videoErrorMsg"></span></div>
+    <div class="video-section" id="videoSection">
+      <div class="video-controls">
+        <button class="ctrl-btn" onclick="syncPlay()">▶ Play Both</button>
+        <button class="ctrl-btn" onclick="syncPause()">⏸ Pause Both</button>
+        <button class="ctrl-btn" onclick="syncRestart()">⏮ Restart</button>
+        <label class="sync-lbl">
+          <input type="checkbox" id="syncCheck" checked/> Sync Timeline
+        </label>
+      </div>
+      <div class="video-players">
+        <div class="video-wrapper">
+          <div class="video-name">
+            <span class="video-name-dot v1-dot"></span>
+            <span id="vName1">Video 1</span>
+          </div>
+          <video id="player1" controls preload="metadata"
+            onplay="vplayEvt(1)" onpause="vpauseEvt(1)" onseeked="vseeked(1)"></video>
+          <div class="video-meta" id="vMeta1">No video loaded</div>
+        </div>
+        <div class="video-wrapper">
+          <div class="video-name">
+            <span class="video-name-dot v2-dot"></span>
+            <span id="vName2">Video 2</span>
+          </div>
+          <video id="player2" controls preload="metadata"
+            onplay="vplayEvt(2)" onpause="vpauseEvt(2)" onseeked="vseeked(2)"></video>
+          <div class="video-meta" id="vMeta2">No video loaded</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── STATE ── */
+let file1Data = null;
+let file2Data = null;
+let lastDiff  = null;
+let isSyncing = false;
+
+/* ── THEME ── */
+(function(){
+  const saved = localStorage.getItem('nova-theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', saved);
+  document.getElementById('themeBtn').textContent = saved === 'dark' ? '☾' : '☀';
+})();
+
+function toggleTheme(){
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  document.getElementById('themeBtn').textContent = next === 'dark' ? '☾' : '☀';
+  localStorage.setItem('nova-theme', next);
+}
+
+/* ── NAV ── */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b =>
+    b.classList.toggle('active', b.getAttribute('data-page') === id));
+  window.scrollTo(0,0);
+  if(id === 'files') renderHistory();
+}
+function toggleMob(){ document.getElementById('mobMenu').classList.toggle('open') }
+function closeMob(){  document.getElementById('mobMenu').classList.remove('open')  }
+
+/* ── DRAG & DROP — FILES ── */
+function dzOver(e, id){ e.preventDefault(); document.getElementById(id).classList.add('dragover') }
+function dzLeave(id){   document.getElementById(id).classList.remove('dragover') }
+
+function dzDrop(e, dzId){
+  e.preventDefault(); dzLeave(dzId);
+  const file = e.dataTransfer.files[0];
+  if(file) processFile(file, dzId, dzId==='dz1'?'f1name':'f2name');
+}
+function fileSelected(input, dzId, nameId){
+  if(input.files[0]) processFile(input.files[0], dzId, nameId);
+}
+function processFile(file, dzId, nameId){
+  if(file.size > 5*1024*1024){ showError('fileError','fileErrorMsg','File too large — max 5 MB.'); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    const content = e.target.result;
+    if(dzId==='dz1') file1Data={name:file.name,content};
+    else             file2Data={name:file.name,content};
+    document.getElementById(dzId).classList.add('has-file');
+    const el = document.getElementById(nameId);
+    el.textContent = '✓ '+file.name; el.classList.remove('hidden');
+    hideMsg('fileError');
+  };
+  reader.onerror = ()=> showError('fileError','fileErrorMsg','Could not read file.');
+  reader.readAsText(file,'utf-8');
+}
+
+/* ── FILE COMPARISON ── */
+function runCompare(){
+  hideMsg('fileError'); hideMsg('fileSuccess');
+  if(!file1Data || !file2Data){
+    showError('fileError','fileErrorMsg','Please upload both files before comparing.'); return;
+  }
+  document.getElementById('fileLoadingBar').classList.remove('hidden');
+  document.getElementById('compareSpinner').classList.remove('hidden');
+  document.getElementById('compareTxt').textContent = 'Comparing…';
+  document.getElementById('compareIcon').textContent = '';
+
+  setTimeout(()=>{
+    try{
+      const result = computeDiff(file1Data.content, file2Data.content);
+      lastDiff = { file1:file1Data.name, file2:file2Data.name, result, ts:Date.now() };
+      renderDiff(result, file1Data.name, file2Data.name);
+      document.getElementById('fileLoadingBar').classList.add('hidden');
+      document.getElementById('compareSpinner').classList.add('hidden');
+      document.getElementById('compareTxt').textContent = 'Compare Files';
+      document.getElementById('compareIcon').textContent = '⚡';
+      document.getElementById('saveBtn').style.display = '';
+      document.getElementById('exportBtn').style.display = '';
+      const {added,removed} = result.stats;
+      showSuccess('fileSuccess','fileSuccessMsg',
+        Done! ${added} line${added!==1?'s':''} added, ${removed} line${removed!==1?'s':''} removed.);
+    }catch(err){
+      showError('fileError','fileErrorMsg','Comparison failed: '+err.message);
+      document.getElementById('fileLoadingBar').classList.add('hidden');
+      document.getElementById('compareSpinner').classList.add('hidden');
+      document.getElementById('compareTxt').textContent = 'Compare Files';
+      document.getElementById('compareIcon').textContent = '⚡';
+    }
+  }, 60);
+}
+
+/* LCS-based diff */
+function computeDiff(text1, text2){
+  const lines1 = text1.split('\n');
+  const lines2 = text2.split('\n');
+  const lcs = (lines1.length * lines2.length > 200000)
+    ? buildLCSHeuristic(lines1, lines2)
+    : buildLCS(lines1, lines2);
+
+  let left=[], right=[], i=0, j=0, lIdx=0;
+  let added=0, removed=0, same=0;
+
+  while(i<lines1.length || j<lines2.length){
+    if(lIdx < lcs.length){
+      const [li,lj] = lcs[lIdx];
+      while(i<li){ left.push({text:lines1[i],type:'removed',ln:i+1}); right.push({text:'',type:'empty',ln:''}); removed++; i++; }
+      while(j<lj){ left.push({text:'',type:'empty',ln:''}); right.push({text:lines2[j],type:'added',ln:j+1}); added++; j++; }
+      left.push({text:lines1[i],type:'same',ln:i+1});
+      right.push({text:lines2[j],type:'same',ln:j+1});
+      same++; i++; j++; lIdx++;
+    } else {
+      if(i<lines1.length){ left.push({text:lines1[i],type:'removed',ln:i+1}); right.push({text:'',type:'empty',ln:''}); removed++; i++; }
+      if(j<lines2.length){ left.push({text:'',type:'empty',ln:''}); right.push({text:lines2[j],type:'added',ln:j+1}); added++; j++; }
+    }
+  }
+  /* Mark similar adjacent removed+added pairs as 'changed' */
+  for(let k=0;k<left.length;k++){
+    if(left[k].type==='removed' && right[k].type==='added'){
+      if(similarity(left[k].text, right[k].text) > 0.4){
+        left[k].type='changed'; right[k].type='changed';
+      }
+    }
+  }
+  return { left, right, stats:{added,removed,same} };
+}
+
+function similarity(a,b){
+  if(!a&&!b) return 1; if(!a||!b) return 0;
+  const sa=new Set(a.split('')), sb=new Set(b.split(''));
+  let c=0; sa.forEach(ch=>{ if(sb.has(ch)) c++; });
+  return c/Math.max(sa.size,sb.size);
+}
+
+function buildLCS(a,b){
+  const m=a.length,n=b.length;
+  const dp=Array.from({length:m+1},()=>new Uint32Array(n+1));
+  for(let i=m-1;i>=0;i--) for(let j=n-1;j>=0;j--)
+    dp[i][j] = a[i]===b[j] ? dp[i+1][j+1]+1 : Math.max(dp[i+1][j],dp[i][j+1]);
+  const pairs=[]; let i=0,j=0;
+  while(i<m&&j<n){
+    if(a[i]===b[j]){pairs.push([i,j]);i++;j++;}
+    else if(dp[i+1][j]>=dp[i][j+1]) i++; else j++;
+  }
+  return pairs;
+}
+
+function buildLCSHeuristic(a,b){
+  const bMap=new Map();
+  b.forEach((l,j)=>{ if(!bMap.has(l)) bMap.set(l,[]); bMap.get(l).push(j); });
+  const pairs=[]; let lastJ=-1;
+  a.forEach((l,i)=>{
+    if(bMap.has(l)){
+      const c=bMap.get(l).filter(j=>j>lastJ);
+      if(c.length){ pairs.push([i,c[0]]); lastJ=c[0]; }
+    }
+  });
+  return pairs;
+}
+
+/* ── RENDER DIFF ── */
+function renderDiff(result, name1, name2){
+  document.getElementById('diffLbl1').textContent = '← '+name1;
+  document.getElementById('diffLbl2').textContent = name2+' →';
+  const {added,removed,same}=result.stats;
+  document.getElementById('diffStats').innerHTML =
+    `<span class="stat-chip chip-added">+${added} added</span>
+     <span class="stat-chip chip-removed">-${removed} removed</span>
+     <span class="stat-chip chip-same">${same} unchanged</span>`;
+
+  const makeLine = row => {
+    const d=document.createElement('div');
+    d.className='diff-line '+row.type;
+    d.innerHTML=<span class="line-num">${row.ln}</span><span class="line-text">${esc(row.text)}</span>;
+    return d;
+  };
+  const lc=document.getElementById('leftCol'), rc=document.getElementById('rightCol');
+  lc.innerHTML=''; rc.innerHTML='';
+  const f1=document.createDocumentFragment(), f2=document.createDocumentFragment();
+  result.left.forEach(r=>f1.appendChild(makeLine(r)));
+  result.right.forEach(r=>f2.appendChild(makeLine(r)));
+  lc.appendChild(f1); rc.appendChild(f2);
+  document.getElementById('diffWrap').classList.add('show');
+  lc.onscroll=()=>rc.scrollTop=lc.scrollTop;
+  rc.onscroll=()=>lc.scrollTop=rc.scrollTop;
+}
+
+function esc(s){
+  return String(s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;').replace(/ /g,'&nbsp;');
+}
+
+/* ── SAVE / EXPORT / HISTORY ── */
+function saveCurrent(){
+  if(!lastDiff) return;
+  const h=JSON.parse(localStorage.getItem('nova-history')||'[]');
+  h.unshift({id:lastDiff.ts,file1:lastDiff.file1,file2:lastDiff.file2,
+    stats:lastDiff.result.stats,ts:lastDiff.ts,
+    left:lastDiff.result.left,right:lastDiff.result.right});
+  localStorage.setItem('nova-history',JSON.stringify(h.slice(0,10)));
+  showSuccess('fileSuccess','fileSuccessMsg','Result saved to history!');
+  renderHistory();
+}
+
+function renderHistory(){
+  const h=JSON.parse(localStorage.getItem('nova-history')||'[]');
+  const sec=document.getElementById('histSection');
+  if(!h.length){ sec.style.display='none'; return; }
+  sec.style.display='block';
+  document.getElementById('histList').innerHTML=h.map((item,idx)=>`
+    <div class="history-item" onclick="loadHistory(${idx})">
+      <div class="history-meta">
+        <div class="history-files">${esc(item.file1)} ↔ ${esc(item.file2)}</div>
+        <div class="history-date">${new Date(item.ts).toLocaleString()}</div>
+      </div>
+      <div class="history-chips">
+        <span class="stat-chip chip-added">+${item.stats.added}</span>
+        <span class="stat-chip chip-removed">-${item.stats.removed}</span>
+      </div>
+      <button class="history-del" onclick="delHistory(event,${idx})">✕</button>
+    </div>`).join('');
+}
+
+function loadHistory(idx){
+  const h=JSON.parse(localStorage.getItem('nova-history')||'[]');
+  const item=h[idx]; if(!item) return;
+  lastDiff={file1:item.file1,file2:item.file2,result:{left:item.left,right:item.right,stats:item.stats},ts:item.ts};
+  renderDiff({left:item.left,right:item.right,stats:item.stats},item.file1,item.file2);
+  document.getElementById('saveBtn').style.display='';
+  document.getElementById('exportBtn').style.display='';
+  window.scrollTo({top:200,behavior:'smooth'});
+}
+
+function delHistory(e,idx){
+  e.stopPropagation();
+  const h=JSON.parse(localStorage.getItem('nova-history')||'[]');
+  h.splice(idx,1);
+  localStorage.setItem('nova-history',JSON.stringify(h));
+  renderHistory();
+}
+
+function exportTxt(){
+  if(!lastDiff) return;
+  const {left,right}=lastDiff.result;
+  let out=NOVA Diff Export\n${lastDiff.file1} vs ${lastDiff.file2}\n${'─'.repeat(60)}\n\n;
+  for(let i=0;i<left.length;i++){
+    const l=left[i]||{text:'',type:'',ln:''}, r=right[i]||{text:'',type:'',ln:''};
+    const tag=l.type==='removed'?'[-]':r.type==='added'?'[+]':l.type==='changed'?'[~]':'   ';
+    out+=${tag} L:${String(l.ln).padStart(4)}  ${l.text||r.text}\n;
+  }
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([out],{type:'text/plain'}));
+  a.download='nova-diff.txt'; a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function resetFiles(){
+  file1Data=null; file2Data=null; lastDiff=null;
+  ['dz1','dz2'].forEach(id=>document.getElementById(id).classList.remove('has-file','dragover'));
+  ['f1name','f2name'].forEach(id=>{const el=document.getElementById(id);el.textContent='';el.classList.add('hidden')});
+  document.getElementById('file1Input').value='';
+  document.getElementById('file2Input').value='';
+  document.getElementById('diffWrap').classList.remove('show');
+  document.getElementById('saveBtn').style.display='none';
+  document.getElementById('exportBtn').style.display='none';
+  hideMsg('fileError'); hideMsg('fileSuccess');
+  document.getElementById('fileLoadingBar').classList.add('hidden');
+}
+
+/* ── VIDEO ── */
+function vdzDrop(e,dzId){
+  e.preventDefault(); dzLeave(dzId);
+  const file=e.dataTransfer.files[0];
+  if(file) attachVideo(file,dzId,dzId==='vdz1'?'v1name':'v2name');
+}
+function videoSelected(input,dzId,nameId){ if(input.files[0]) attachVideo(input.files[0],dzId,nameId) }
+function attachVideo(file,dzId,nameId){
+  if(!file.type.startsWith('video/')){ showError('videoError','videoErrorMsg','Please upload a valid video file.'); return; }
+  document.getElementById(dzId).classList.add('has-file');
+  document.getElementById(dzId)._file=file;
+  const el=document.getElementById(nameId);
+  el.textContent='✓ '+file.name+' ('+fmtSize(file.size)+')';
+  el.classList.remove('hidden');
+  hideMsg('videoError');
+}
+
+function fmtSize(b){ return b<1048576?(b/1024).toFixed(1)+'KB':(b/1048576).toFixed(1)+'MB' }
+function fmtTime(s){ if(isNaN(s)) return '?'; return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0') }
+
+function loadVideos(){
+  hideMsg('videoError');
+  const f1=document.getElementById('vdz1')._file;
+  const f2=document.getElementById('vdz2')._file;
+  if(!f1||!f2){ showError('videoError','videoErrorMsg','Please upload both videos first.'); return; }
+  const p1=document.getElementById('player1'), p2=document.getElementById('player2');
+  if(p1.src) URL.revokeObjectURL(p1.src);
+  if(p2.src) URL.revokeObjectURL(p2.src);
+  p1.src=URL.createObjectURL(f1); p2.src=URL.createObjectURL(f2);
+  document.getElementById('vName1').textContent=f1.name;
+  document.getElementById('vName2').textContent=f2.name;
+  p1.onloadedmetadata=()=>{ document.getElementById('vMeta1').textContent=Duration: ${fmtTime(p1.duration)} · ${fmtSize(f1.size)} };
+  p2.onloadedmetadata=()=>{ document.getElementById('vMeta2').textContent=Duration: ${fmtTime(p2.duration)} · ${fmtSize(f2.size)} };
+  document.getElementById('videoSection').classList.add('show');
+  window.scrollTo({top:400,behavior:'smooth'});
+}
+
+function syncPlay(){ document.getElementById('player1').play(); document.getElementById('player2').play() }
+function syncPause(){ document.getElementById('player1').pause(); document.getElementById('player2').pause() }
+function syncRestart(){
+  const p1=document.getElementById('player1'), p2=document.getElementById('player2');
+  p1.currentTime=0; p2.currentTime=0; p1.pause(); p2.pause();
+}
+function syncOn(){ return document.getElementById('syncCheck').checked }
+function vplayEvt(n){ if(syncOn()){ const o=document.getElementById('player'+(n===1?2:1)); if(o.paused) o.play().catch(()=>{}) } }
+function vpauseEvt(n){ if(syncOn()){ const o=document.getElementById('player'+(n===1?2:1)); if(!o.paused) o.pause() } }
+function vseeked(n){
+  if(!syncOn()||isSyncing) return;
+  isSyncing=true;
+  const src=document.getElementById('player'+n);
+  document.getElementById('player'+(n===1?2:1)).currentTime=src.currentTime;
+  setTimeout(()=>{ isSyncing=false },100);
+}
+function resetVideos(){
+  ['player1','player2'].forEach(id=>{ const v=document.getElementById(id); if(v.src){URL.revokeObjectURL(v.src);v.src=''} });
+  ['vdz1','vdz2'].forEach(id=>{ document.getElementById(id).classList.remove('has-file'); delete document.getElementById(id)._file });
+  ['vid1Input','vid2Input'].forEach(id=>document.getElementById(id).value='');
+  ['v1name','v2name'].forEach(id=>{ const el=document.getElementById(id); el.textContent=''; el.classList.add('hidden') });
+  document.getElementById('videoSection').classList.remove('show');
+  document.getElementById('vMeta1').textContent='No video loaded';
+  document.getElementById('vMeta2').textContent='No video loaded';
+  hideMsg('videoError');
+}
+
+/* ── UTILITIES ── */
+function showError(boxId,msgId,msg){ document.getElementById(msgId).textContent=msg; document.getElementById(boxId).classList.add('show') }
+function showSuccess(boxId,msgId,msg){
+  document.getElementById(msgId).textContent=msg; document.getElementById(boxId).classList.add('show');
+  setTimeout(()=>document.getElementById(boxId).classList.remove('show'),4000);
+}
+function hideMsg(id){ document.getElementById(id).classList.remove('show') }
+
+window.addEventListener('DOMContentLoaded', renderHistory);
+</script>
+</body>
+</html>
